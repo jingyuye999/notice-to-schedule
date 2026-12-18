@@ -1,0 +1,13 @@
+.venv/
+.tmp/
+.vendor/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-tmp/
+.pytest-of-*/
+pytest-cache-files-*/
+.env
+data/schedule.json
+*.db
+*.log
