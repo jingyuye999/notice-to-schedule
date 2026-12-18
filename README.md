@@ -6,6 +6,8 @@
 - AI 协作日志：`docs/ai-log.md`
 - 给 AI 的项目规则：`AGENTS.md`
 - 测试计划：`docs/test-plan.md`
+- 审查与安全自查：`docs/review.md`
+- 真实模型试用记录：`docs/real-model-trial.md`
 
 **当前状态：** 61 个 pytest 测试通过（全部使用假模型/monkeypatch，不联网、不需要 API Key）。
 
@@ -105,6 +107,8 @@ notice-to-schedule/
 ├── docs/
 │   ├── spec.md
 │   ├── test-plan.md
+│   ├── review.md
+│   ├── real-model-trial.md
 │   ├── ai-log.md
 │   └── demo-script.md
 ├── data/                  # 运行后生成 schedule.json（已被 .gitignore）
