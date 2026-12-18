@@ -27,7 +27,7 @@ from core.models import (
 )
 from core.store import EventStore, StoreError
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 
 def create_app(

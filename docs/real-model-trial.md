@@ -23,7 +23,10 @@ LLM_MODEL=deepseek-chat
 # LLM_BASE_URL=http://localhost:11434/v1
 # LLM_API_KEY=ollama
 # LLM_MODEL=qwen3:8b
+# LLM_TIMEOUT=120
 ```
+
+> 只复制 `.env.example` 而不替换 `replace-with-your-key`，页面会显示“AI 未配置”，这是正常的保护：占位符不算真实 key。
 
 3. 启动：
 

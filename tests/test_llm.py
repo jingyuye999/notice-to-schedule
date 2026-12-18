@@ -153,6 +153,38 @@ def test_configured_when_all_env_present(monkeypatch):
     assert is_configured() is True
 
 
+def test_placeholder_key_is_not_configured(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", "replace-with-your-key")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+    assert is_configured() is False
+    with pytest.raises(LLMNotConfigured):
+        call_llm(SYSTEM_PROMPT, "test")
+
+
+def test_call_llm_uses_timeout_env(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+    monkeypatch.setenv("LLM_TIMEOUT", "120")
+    captured = {}
+
+    class FakeResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"choices": [{"message": {"content": '{"events":[]}'}}]}
+
+    def fake_post(url, headers, json, timeout):
+        captured["timeout"] = timeout
+        return FakeResponse()
+
+    monkeypatch.setattr("core.llm.requests.post", fake_post)
+    call_llm("SYS", "USER")
+    assert captured["timeout"] == 120.0
+
+
 def test_call_llm_builds_openai_compatible_request(monkeypatch):
     monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1/")
     monkeypatch.setenv("LLM_API_KEY", "test-key")

@@ -9,7 +9,7 @@
 - 审查与安全自查：`docs/review.md`
 - 真实模型试用记录：`docs/real-model-trial.md`
 
-**当前状态：** 61 个 pytest 测试通过（全部使用假模型/monkeypatch，不联网、不需要 API Key）。
+**当前状态：** 63 个 pytest 测试通过（全部使用假模型/monkeypatch，不联网、不需要 API Key）。
 
 ## 功能
 
@@ -55,6 +55,8 @@ LLM_API_KEY=你的真实key
 LLM_MODEL=deepseek-chat
 ```
 
+可选：`LLM_TIMEOUT` 控制单次请求超时秒数，默认 30。
+
 ### Ollama 本地模型
 
 先安装并启动 Ollama，例如：
@@ -70,7 +72,10 @@ ollama serve
 LLM_BASE_URL=http://localhost:11434/v1
 LLM_API_KEY=ollama
 LLM_MODEL=qwen3:8b
+LLM_TIMEOUT=120
 ```
+
+> 本地 8b 模型在 CPU 上可能超过 30 秒，所以建议把 `LLM_TIMEOUT` 设为 120；如果机器内存不够，可换成 `qwen3:4b`。
 
 > 课件里踩过的坑：qwen3 在 Ollama 上开 `response_format: json_object` 可能返回空对象 `{}`。本项目不依赖该参数，而是“提示词要求 JSON + 代码解析 + 逐条校验”。
 

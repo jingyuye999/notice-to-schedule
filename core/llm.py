@@ -35,6 +35,9 @@ class ModelOutputError(RuntimeError):
     """模型返回的内容无法解析为约定的 JSON。"""
 
 
+PLACEHOLDER_API_KEY = "replace-with-your-key"
+
+
 SYSTEM_PROMPT = f"""你是课程通知解析器。你只做抽取，不做推测。
 
 输入是一段课程群通知。请抽取其中所有确定的日程/截止事项。
@@ -52,10 +55,19 @@ SYSTEM_PROMPT = f"""你是课程通知解析器。你只做抽取，不做推测
 
 
 def is_configured() -> bool:
-    return all(
-        os.getenv(name, "").strip()
-        for name in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")
-    )
+    base = os.getenv("LLM_BASE_URL", "").strip()
+    key = os.getenv("LLM_API_KEY", "").strip()
+    model = os.getenv("LLM_MODEL", "").strip()
+    return bool(base and key and model and key != PLACEHOLDER_API_KEY)
+
+
+def _request_timeout() -> float:
+    raw = os.getenv("LLM_TIMEOUT", "30").strip()
+    try:
+        timeout = float(raw)
+    except ValueError:
+        return 30.0
+    return timeout if timeout > 0 else 30.0
 
 
 def build_user_prompt(text: str) -> str:
@@ -63,11 +75,13 @@ def build_user_prompt(text: str) -> str:
 
 
 def call_llm(system: str, user: str) -> str:
+    if not is_configured():
+        raise LLMNotConfigured("AI 未配置，请手动录入")
+
     base = os.getenv("LLM_BASE_URL", "").strip()
     key = os.getenv("LLM_API_KEY", "").strip()
     model = os.getenv("LLM_MODEL", "").strip()
-    if not base or not key or not model:
-        raise LLMNotConfigured("AI 未配置，请手动录入")
+    timeout = _request_timeout()
 
     url = base.rstrip("/") + "/chat/completions"
     try:
@@ -82,7 +96,7 @@ def call_llm(system: str, user: str) -> str:
                 ],
                 "temperature": 0,
             },
-            timeout=30,
+            timeout=timeout,
         )
         response.raise_for_status()
     except requests.RequestException as exc:
