@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通知转日程</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">我的智能小助手</p>
+      <h1>通知转日程</h1>
+      <p class="sub">把课程群通知变成可确认的日程。AI 只负责抽取，你确认后才保存。</p>
+    </div>
+    <div id="aiStatus" class="status" data-configured="{{ 'true' if ai_configured else 'false' }}">
+      检查 AI 配置...
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="parseHeading">
+      <h2 id="parseHeading">1. 粘贴通知，让 AI 抽取</h2>
+      <label class="sr-only" for="noticeText">通知原文</label>
+      <textarea id="noticeText" rows="6" maxlength="5000" placeholder="把课程群通知粘贴到这里..."></textarea>
+      <div class="actions">
+        <button type="button" class="secondary" id="sampleBtn">填入示例通知</button>
+        <button type="button" class="primary" id="parseBtn">AI 解析</button>
+      </div>
+      <p class="hint">解析结果不会自动保存；没有配置模型时，仍可以使用下面的手工添加。</p>
+
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+      <div id="preview" hidden>
+        <div class="preview-head">
+          <h3>识别结果</h3>
+          <span class="hint">核对或修改后再确认</span>
+        </div>
+        <div class="table-wrap">
+          <table class="edit-table" id="acceptedTable">
+            <thead>
+              <tr>
+                <th>保留</th>
+                <th>标题</th>
+                <th>日期</th>
+                <th>开始</th>
+                <th>结束</th>
+                <th>地点</th>
+                <th>依据</th>
+              </tr>
+            </thead>
+            <tbody id="acceptedBody"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="confirmBtn">确认入库</button>
+          <button type="button" class="secondary" id="discardBtn">放弃本次结果</button>
+        </div>
+        <div id="rejectedWrap" hidden>
+          <h4>被拒绝的条目</h4>
+          <ul id="rejectedList" class="rejected"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="manualHeading">
+      <h2 id="manualHeading">2. 手工添加</h2>
+      <form id="manualForm" class="form-grid">
+        <label class="full">标题
+          <input id="manualTitle" type="text" maxlength="50" required placeholder="例如：交实验报告">
+        </label>
+        <label>日期
+          <input id="manualDate" type="date" required>
+        </label>
+        <label>开始时间
+          <input id="manualStart" type="time">
+        </label>
+        <label>结束时间
+          <input id="manualEnd" type="time">
+        </label>
+        <label>地点
+          <input id="manualLocation" type="text" maxlength="50" placeholder="可选">
+        </label>
+        <label class="full">备注
+          <textarea id="manualNote" rows="2" maxlength="200" placeholder="可选"></textarea>
+        </label>
+        <button type="submit" class="secondary">保存手工日程</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="listHeading">
+      <h2 id="listHeading">3. 我的日程</h2>
+      <div class="search-row">
+        <label class="sr-only" for="searchInput">搜索标题或地点</label>
+        <input id="searchInput" type="search" maxlength="100" placeholder="搜索标题或地点">
+      </div>
+      <div id="eventsEmpty" class="empty" hidden>还没有日程，先添加一条吧。</div>
+      <div class="table-wrap">
+        <table class="list-table" id="eventsTable" hidden>
+          <thead>
+            <tr>
+              <th>标题</th>
+              <th>日期</th>
+              <th>时间</th>
+              <th>地点</th>
+              <th>来源</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="eventsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    AI 输出需人工确认 · 密钥只在环境变量 · 数据保存在本机
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
