@@ -42,5 +42,6 @@
 | 模型返回结构异常 | `test_call_llm_missing_choices_raises_llm_error` | 假 HTTP/错误 |
 | 占位符 key 不算已配置 | `test_placeholder_key_is_not_configured` | 配置/安全 |
 | 模型超时可配置 | `test_call_llm_uses_timeout_env` | 配置 |
+| 401 有明确提示且不泄露 key | `test_call_llm_401_message_has_hint_and_no_key` | 假 HTTP/安全 |
 
 不放进必绿测试的：真模型“黄金用例”手动跑，记录到 AI 协作日志。

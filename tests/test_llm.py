@@ -239,6 +239,29 @@ def test_call_llm_http_error_does_not_leak_key(monkeypatch):
     assert "super-secret-test-key" not in str(exc_info.value)
 
 
+def test_call_llm_401_message_has_hint_and_no_key(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", "super-secret-test-key")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+
+    class FakeResponse:
+        status_code = 401
+
+        def raise_for_status(self):
+            raise requests.HTTPError("401", response=self)
+
+    monkeypatch.setattr(
+        "core.llm.requests.post",
+        lambda *args, **kwargs: FakeResponse(),
+    )
+    with pytest.raises(LLMError) as exc_info:
+        call_llm("SYS", "USER")
+    message = str(exc_info.value)
+    assert "HTTP 401" in message
+    assert "API Key" in message
+    assert "super-secret-test-key" not in message
+
+
 def test_call_llm_invalid_json_raises_llm_error(monkeypatch):
     monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
     monkeypatch.setenv("LLM_API_KEY", "test-key")

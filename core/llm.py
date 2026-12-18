@@ -99,6 +99,18 @@ def call_llm(system: str, user: str) -> str:
             timeout=timeout,
         )
         response.raise_for_status()
+    except requests.HTTPError as exc:
+        status = exc.response.status_code if exc.response is not None else "?"
+        hints = {
+            401: "API Key 无效或已过期",
+            402: "账户余额不足",
+            403: "没有访问权限",
+            404: "接口地址或模型名错误",
+            429: "请求过于频繁，请稍后再试",
+        }
+        hint = hints.get(status, "请检查模型配置")
+        # 只暴露 HTTP 状态和中文提示，不输出 key 或响应正文。
+        raise LLMError(f"模型调用失败（HTTP {status}）：{hint}") from exc
     except requests.RequestException as exc:
         # 不把 key 或完整异常内容写进日志/响应。
         raise LLMError("模型调用失败，请检查网络或稍后手动录入") from exc
