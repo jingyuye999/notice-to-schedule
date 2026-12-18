@@ -36,5 +36,9 @@
 | 页面可用 | `test_index_page` | 接口 |
 | 模型返回非 JSON | `test_parse_non_json_returns_502` | 接口 |
 | 配置状态 | `test_config_endpoint_reports_env` | 接口 |
+| 模型 HTTP 调用格式 | `test_call_llm_builds_openai_compatible_request` | 假 HTTP |
+| 模型 HTTP 错误不泄露 key | `test_call_llm_http_error_does_not_leak_key` | 假 HTTP/安全 |
+| 模型返回非法 JSON | `test_call_llm_invalid_json_raises_llm_error` | 假 HTTP/错误 |
+| 模型返回结构异常 | `test_call_llm_missing_choices_raises_llm_error` | 假 HTTP/错误 |
 
 不放进必绿测试的：真模型“黄金用例”手动跑，记录到 AI 协作日志。

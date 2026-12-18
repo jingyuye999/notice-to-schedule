@@ -1,8 +1,10 @@
 import json
 
 import pytest
+import requests
 
 from core.llm import (
+    LLMError,
     LLMNotConfigured,
     ModelOutputError,
     SYSTEM_PROMPT,
@@ -149,3 +151,98 @@ def test_configured_when_all_env_present(monkeypatch):
     monkeypatch.setenv("LLM_API_KEY", "test-key")
     monkeypatch.setenv("LLM_MODEL", "test-model")
     assert is_configured() is True
+
+
+def test_call_llm_builds_openai_compatible_request(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1/")
+    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+    captured = {}
+
+    class FakeResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"choices": [{"message": {"content": '{"events":[]}'}}]}
+
+    def fake_post(url, headers, json, timeout):
+        captured.update(
+            url=url,
+            headers=headers,
+            json=json,
+            timeout=timeout,
+        )
+        return FakeResponse()
+
+    monkeypatch.setattr("core.llm.requests.post", fake_post)
+
+    content = call_llm("SYS", "USER")
+    assert content == '{"events":[]}'
+    assert captured["url"] == "https://example.invalid/v1/chat/completions"
+    assert captured["headers"]["Authorization"] == "Bearer test-key"
+    assert captured["json"]["model"] == "test-model"
+    assert captured["json"]["messages"] == [
+        {"role": "system", "content": "SYS"},
+        {"role": "user", "content": "USER"},
+    ]
+    assert captured["timeout"] == 30
+
+
+def test_call_llm_http_error_does_not_leak_key(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", "super-secret-test-key")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+
+    class FakeResponse:
+        def raise_for_status(self):
+            raise requests.HTTPError("500")
+
+    monkeypatch.setattr(
+        "core.llm.requests.post",
+        lambda *args, **kwargs: FakeResponse(),
+    )
+    with pytest.raises(LLMError) as exc_info:
+        call_llm("SYS", "USER")
+    assert "super-secret-test-key" not in str(exc_info.value)
+
+
+def test_call_llm_invalid_json_raises_llm_error(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+
+    class FakeResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            raise ValueError("not json")
+
+    monkeypatch.setattr(
+        "core.llm.requests.post",
+        lambda *args, **kwargs: FakeResponse(),
+    )
+    with pytest.raises(LLMError):
+        call_llm("SYS", "USER")
+
+
+def test_call_llm_missing_choices_raises_llm_error(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+
+    class FakeResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"unexpected": "shape"}
+
+    monkeypatch.setattr(
+        "core.llm.requests.post",
+        lambda *args, **kwargs: FakeResponse(),
+    )
+    with pytest.raises(LLMError):
+        call_llm("SYS", "USER")
+

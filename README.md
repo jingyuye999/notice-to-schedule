@@ -7,7 +7,7 @@
 - 给 AI 的项目规则：`AGENTS.md`
 - 测试计划：`docs/test-plan.md`
 
-**当前状态：** 57 个 pytest 测试通过（全部使用假模型，不联网、不需要 API Key）。
+**当前状态：** 61 个 pytest 测试通过（全部使用假模型/monkeypatch，不联网、不需要 API Key）。
 
 ## 功能
 
