@@ -6,6 +6,7 @@ __pycache__/
 .pytest_cache/
 .pytest-tmp/
 .pytest-of-*/
+pytest-of-*/
 pytest-cache-files-*/
 .env
 data/schedule.json
