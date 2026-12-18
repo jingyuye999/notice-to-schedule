@@ -9,6 +9,8 @@ __pycache__/
 pytest-of-*/
 pytest-cache-files-*/
 .env
+.env.*
+!.env.example
 data/schedule.json
 *.db
 *.log
