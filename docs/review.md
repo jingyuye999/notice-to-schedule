@@ -14,7 +14,7 @@
 | 5 | 有没有密钥、密码、个人数据？ | 通过 | `.env` 在 `.gitignore`；仓库只有 `.env.example`；提交前用 `git grep` 检查 `sk-` 模式 |
 | 6 | 用到的库/函数真的存在吗？版本对吗？ | 通过 | `requirements.txt` 固定版本；Flask 3.1.0、requests 2.32.3、pytest 8.3.4、python-dotenv 1.0.1 均在 PyPI 核实 |
 | 7 | 外部输入被信任了吗？ | 通过 | 用户输入过 `validate_event`；模型输出过 JSON 解析、字段校验、`evidence` 原文校验、最多 20 条；前端用 `textContent` / `value` |
-| 8 | 改动够小吗？能回滚吗？ | 通过 | 12 次里程碑提交；每个功能/测试/文档分开；`git log --oneline` 可回放 |
+| 8 | 改动够小吗？能回滚吗？ | 通过 | 已超过 8 次里程碑提交；每个功能/测试/文档分开；`git log --oneline` 可回放 |
 
 ## 2. 安全三件事
 
