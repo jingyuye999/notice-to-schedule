@@ -9,7 +9,7 @@
 - 审查与安全自查：`docs/review.md`
 - 真实模型试用记录：`docs/real-model-trial.md`
 
-**当前状态：** 64 个 pytest 测试通过（全部使用假模型/monkeypatch，不联网、不需要 API Key）。
+**当前状态：** 64 个 pytest 测试通过（全部使用假模型/monkeypatch，不联网、不需要 API Key）；真实模型 DeepSeek（`deepseek-flash`）已成功解析示例通知并确认入库。
 
 ## 功能
 
@@ -97,6 +97,7 @@ LLM_TIMEOUT=120
 4. 修改一条 accepted 的标题或地点，取消勾选一条，再点“确认入库”。
 5. 回到“我的日程”，搜索关键词、删除一条。
 6. 说明：解析阶段不自动保存，确认才保存。
+7. 可选：粘贴 `examples/injection-notice.txt`，观察提示注入下的 accepted/rejected；记录结果到 `docs/real-model-trial.md`。
 
 ## 目录结构
 
@@ -120,6 +121,7 @@ notice-to-schedule/
 │   └── demo-script.md
 ├── data/                  # 运行后生成 schedule.json（已被 .gitignore）
 ├── examples/notice.txt    # 演示用通知
+├── examples/injection-notice.txt  # 提示注入测试通知
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
