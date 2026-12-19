@@ -50,10 +50,12 @@ python app.py
 ### DeepSeek（OpenAI 兼容）
 
 ```env
-LLM_BASE_URL=https://api.deepseek.com/v1
+LLM_BASE_URL=https://api.deepseek.com
 LLM_API_KEY=你的真实key
-LLM_MODEL=deepseek-chat
+LLM_MODEL=deepseek-flash
 ```
+
+> 截至 2026-12，DeepSeek 官方文档的模型名是 `deepseek-flash`（也可用 `deepseek-v4-pro`），base_url 为 `https://api.deepseek.com`。课件中的 `deepseek-chat` 示例可能已过时。
 
 可选：`LLM_TIMEOUT` 控制单次请求超时秒数，默认 30。
 

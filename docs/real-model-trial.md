@@ -14,10 +14,10 @@ Copy-Item .env.example .env
 2. 在本地 `.env` 里填 DeepSeek 或 Ollama 配置（二选一）：
 
 ```env
-# DeepSeek
-LLM_BASE_URL=https://api.deepseek.com/v1
+# DeepSeek（截至 2026-12 官方模型名为 deepseek-flash）
+LLM_BASE_URL=https://api.deepseek.com
 LLM_API_KEY=你的真实key
-LLM_MODEL=deepseek-chat
+LLM_MODEL=deepseek-flash
 
 # 或 Ollama（本地）
 # LLM_BASE_URL=http://localhost:11434/v1
