@@ -268,7 +268,21 @@ function renderEvents(events) {
     deleteButton.type = "button";
     deleteButton.className = "danger";
     deleteButton.textContent = "删除";
-    deleteButton.addEventListener("click", () => deleteEvent(item.id, item.title));
+    deleteButton.addEventListener("click", () => {
+      if (deleteButton.dataset.armed === "1") {
+        deleteButton.dataset.armed = "0";
+        deleteEvent(item.id);
+        return;
+      }
+      deleteButton.dataset.armed = "1";
+      deleteButton.textContent = "再点一次确认";
+      window.setTimeout(() => {
+        if (deleteButton.dataset.armed === "1") {
+          deleteButton.dataset.armed = "0";
+          deleteButton.textContent = "删除";
+        }
+      }, 3000);
+    });
     actionCell.appendChild(deleteButton);
     row.appendChild(actionCell);
 
@@ -287,8 +301,7 @@ async function loadEvents() {
   }
 }
 
-async function deleteEvent(id, title) {
-  if (!window.confirm(`删除“${title}”？`)) return;
+async function deleteEvent(id) {
   try {
     await fetchJson(`/api/events/${encodeURIComponent(id)}`, { method: "DELETE" });
     showMessage("已删除。", "success");
