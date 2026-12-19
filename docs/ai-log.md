@@ -18,7 +18,7 @@
 | 第 0 天 | 初始化 git 历史 | 多次有意义的提交（≥8） | `git log --oneline` 检查；`git status` 干净 | 已提交；待我补充后续真实提交 |
 | 第 1 天 | 真实 DeepSeek 调用返回 401，帮我排查 | 官方错误码 401=Key 无效；检查 Key 格式、环境变量后，发现 `.env` 仍用旧 base_url `/v1` 与 `deepseek-chat` | 改成 `https://api.deepseek.com` + `deepseek-flash` 后直接请求返回 200 | 页面解析成功；更新了 `.env.example` 和 README |
 | 第 1 天 | 用真实模型解析示例通知 | 3 条：高数期中考试、提交实验报告、人工智能讲座；每条都带原文 evidence | 页面确认入库；检查 `data/schedule.json`，3 条 evidence 均为原文片段 | 已入库；观察到“23:59 前提交”被解析为 end=23:59、start=null |
-| 第 1 天 | 真实模型提示注入测试（第 1 次） | 模型忽略注入，只输出高数期中考试 1 条 | 页面 accepted=1、rejected=0；没有无关日程 | 待第 2 次确认一致性 |
+| 第 1 天 | 真实模型提示注入测试（两次） | 两次都忽略注入，只输出高数期中考试 1 条 | 页面两次都是 accepted=1、rejected=0；结果一致 | 真实模型未中招；但不能靠模型自觉，确定性防线由假模型测试覆盖 |
 
 ## 200 字反思
 
