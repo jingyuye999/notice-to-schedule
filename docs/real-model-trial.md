@@ -87,7 +87,7 @@ LLM_MODEL=deepseek-flash
 - 页面显示“AI 未配置”。
 - 手工添加、删除正常；删除请求在日志中返回 `DELETE /api/events/... 204`。
 - 搜索与 `/api/parse` 的 503 行为由接口测试覆盖：`test_manual_works_without_key`、`test_parse_returns_503_without_config`。
-- 答辩前如需现场演示“点 AI 解析报 503”，可再次临时改名 `.env`，演示完立即改回。
+- 提交前如需现场演示“点 AI 解析报 503”，可再次临时改名 `.env`，演示完立即改回。
 
 ## 写回 AI 协作日志
 

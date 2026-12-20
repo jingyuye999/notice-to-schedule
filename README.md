@@ -152,4 +152,4 @@ notice-to-schedule/
 
 本项目的初始骨架、校验、页面和测试由 AI 助手协助生成；
 **所有提交前请由本人运行测试、逐行复核，并把你真实的 AI 使用过程写入 `docs/ai-log.md`。**
-答辩会随机指代码提问，必须能解释 `core/models.py`、`core/llm.py`、`app.py` 中的关键逻辑。
+如果老师抽查代码，需要能解释 `core/models.py`、`core/llm.py`、`app.py` 中的关键逻辑。
