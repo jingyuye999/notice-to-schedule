@@ -9,6 +9,7 @@
 - 审查与安全自查：`docs/review.md`
 - 真实模型试用记录：`docs/real-model-trial.md`
 - 真实用户试用记录：`docs/user-trial.md`
+- 个人项目理解：`docs/walkthrough.md`
 
 **当前状态：** 67 个 pytest 测试通过（全部使用假模型/monkeypatch，不联网、不需要 API Key）；真实模型 DeepSeek（`deepseek-flash`）已成功解析示例通知并确认入库；已完成 1 位真实用户试用。
 
@@ -119,6 +120,7 @@ notice-to-schedule/
 │   ├── review.md
 │   ├── real-model-trial.md
 │   ├── user-trial.md
+│   ├── walkthrough.md
 │   ├── ai-log.md
 │   └── demo-script.md
 ├── data/                  # 运行后生成 schedule.json（已被 .gitignore）
