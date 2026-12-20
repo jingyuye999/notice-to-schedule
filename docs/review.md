@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | 它做的是我要的吗？对照 spec 逐条 | 通过 | 只实现 F1–F5，没有账号、数据库、OCR、导出 .ics；`docs/test-plan.md` 有验收点映射 |
 | 2 | 我能解释每一行吗？ | **待本人确认** | 重点能讲：`validate_event`、`parse_notice`、`Store._write`、`/api/parse`、`/api/events/confirm` |
-| 3 | 测试真的跑了吗？自己再跑一次 | 通过 | `python -m pytest -q` → `64 passed`；测试不联网 |
+| 3 | 测试真的跑了吗？自己再跑一次 | 通过 | `python -m pytest -q` → `67 passed`；测试不联网 |
 | 4 | 边界和错误输入呢？ | 通过 | 空/超长标题、非法日期、2 月 29 日、非法时间、结束早于开始、空对象、非 JSON、超过 20 条 |
 | 5 | 有没有密钥、密码、个人数据？ | 通过 | `.env` 在 `.gitignore`；仓库只有 `.env.example`；提交前用 `git grep` 检查 `sk-` 模式 |
 | 6 | 用到的库/函数真的存在吗？版本对吗？ | 通过 | `requirements.txt` 固定版本；Flask 3.1.0、requests 2.32.3、pytest 8.3.4、python-dotenv 1.0.1 均在 PyPI 核实 |

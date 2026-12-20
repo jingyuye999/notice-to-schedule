@@ -43,5 +43,8 @@
 | 占位符 key 不算已配置 | `test_placeholder_key_is_not_configured` | 配置/安全 |
 | 模型超时可配置 | `test_call_llm_uses_timeout_env` | 配置 |
 | 401 有明确提示且不泄露 key | `test_call_llm_401_message_has_hint_and_no_key` | 假 HTTP/安全 |
+| 日期范围上下界 | `test_date_range_boundaries` | 模型/边界 |
+| 地点和备注刚好到上限 | `test_optional_text_exact_limits_allowed` | 模型/边界 |
+| 确认超过 20 条被拒绝 | `test_confirm_rejects_more_than_20_events` | 接口/边界 |
 
 不放进必绿测试的：真模型“黄金用例”手动跑，记录到 AI 协作日志。
