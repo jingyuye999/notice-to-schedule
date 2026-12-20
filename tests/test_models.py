@@ -136,3 +136,23 @@ def test_event_from_dict_preserves_id_and_revalidates():
                 "source": "manual",
             }
         )
+
+
+def test_date_range_boundaries():
+    assert validate_event(raw_event(date="2020-01-01")).date == "2020-01-01"
+    assert validate_event(raw_event(date="2100-12-31")).date == "2100-12-31"
+    with pytest.raises(ValidationError):
+        validate_event(raw_event(date="2019-12-31"))
+    with pytest.raises(ValidationError):
+        validate_event(raw_event(date="2101-01-01"))
+
+
+def test_optional_text_exact_limits_allowed():
+    event = validate_event(
+        raw_event(
+            location="x" * MAX_LOCATION,
+            note="x" * MAX_NOTE,
+        )
+    )
+    assert len(event.location) == MAX_LOCATION
+    assert len(event.note) == MAX_NOTE

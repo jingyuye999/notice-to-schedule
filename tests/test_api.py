@@ -204,3 +204,20 @@ def test_parse_non_json_returns_502(tmp_path):
     response = client.post("/api/parse", json={"text": NOTICE})
     assert response.status_code == 502
     assert "JSON" in response.get_json()["error"]
+
+
+def test_confirm_rejects_more_than_20_events(client):
+    events = [
+        manual_payload(
+            title=f"考试{i}",
+            start=None,
+            end=None,
+            source="manual",
+        )
+        for i in range(21)
+    ]
+    response = client.post("/api/events/confirm", json={"events": events})
+    assert response.status_code == 400
+    assert "最多" in response.get_json()["error"]
+    assert client.get("/api/events").get_json()["events"] == []
+
