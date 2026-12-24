@@ -89,7 +89,7 @@ LLM_TIMEOUT=120
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-测试使用**假模型**，不联网、不需要 API Key。真模型的手动验证见 `docs/demo-script.md`。
+测试使用**假模型**，不联网、不需要 API Key。真模型的手动验证见 `docs/real-model-trial.md`。
 
 ## 现场演示步骤
 

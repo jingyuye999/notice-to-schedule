@@ -7,15 +7,15 @@
 
 | 日期 | 我让 AI 做什么 | AI 给了什么 | 我怎么验证 | 结果 / 我改了什么 |
 |---|---|---|---|---|
-| 第 0 天 | 按 `docs/spec.md` 搭建 Flask 骨架、校验、假模型测试、页面 | 项目结构、`core/` 模块、`app.py`、模板、测试 | AI 运行 `pytest`：64 passed；待我逐行复核并复跑 | 作为初始骨架；下一步补齐真实模型试用与手工复核 |
-| 第 0 天 | 加固真实模型配置 | `.env` 按程序位置加载；占位符 key 不算已配置；`LLM_TIMEOUT` 可配置 | 64 passed；无 key 仍返回 503；Ollama 建议 120 秒 | 采纳；下一步用真实 key 验证 |
+| 第 0 天 | 按 `docs/spec.md` 搭建 Flask 骨架、校验、假模型测试、页面 | 项目结构、`core/` 模块、`app.py`、模板、测试 | AI 运行 `pytest`：64 passed（后续增加到 67）；真实模型试用已完成 | 作为初始骨架；后续已补齐真实模型试用、提示注入测试与 3 个边界测试 |
+| 第 0 天 | 加固真实模型配置 | `.env` 按程序位置加载；占位符 key 不算已配置；`LLM_TIMEOUT` 可配置 | 64 passed（后续 67）；无 key 仍返回 503；Ollama 建议 120 秒 | 采纳；后续已用真实 key 验证 |
 | 第 0 天 | 真实模型调用失败时补明确错误 | HTTP 401/402/404/429 的中文提示，不泄露 key | `test_call_llm_401_message_has_hint_and_no_key` | 采纳；真实试用时用于定位 |
 | 第 0 天 | 补模型 HTTP 调用测试 | 用 monkeypatch 断言请求地址、Authorization、模型名、system/user 消息 | `test_call_llm_*` 4 个测试；错误响应不泄露 key | 采纳；不联网 |
 | 第 0 天 | 评审 spec 的范围与验收标准 | 建议把 AI 功能限制为“理解与抽取”、保留无模型手工路径 | 对照评分表逐条检查 | 采纳；不做账号、数据库、OCR、导出 .ics |
 | 第 0 天 | 实现模型输出校验 | `parse_notice` 逐条校验 + `evidence` 原文归一化 + 数量上限 | 假模型测试：编造 evidence、非法日期、超 20 条、非 JSON、提示注入 | 采纳；测试全绿 |
 | 第 0 天 | 写页面与接口 | Flask 路由、原生 JS、模型输出用 `textContent` 渲染 | 接口测试覆盖解析、确认、去重、手工功能、无 key 503 | 采纳；下一步在浏览器里实际点一遍 |
 | 第 0 天 | 安全自查 | 检查 `.env` 忽略、密钥扫描、依赖版本 | `git grep` 未发现 `sk-` 模式；`git check-ignore .env` 生效 | 保留；真实 key 已配置在本地 `.env`，未提交 |
-| 第 0 天 | 初始化 git 历史 | 多次有意义的提交（≥8） | `git log --oneline` 检查；`git status` 干净 | 已提交；待我补充后续真实提交 |
+| 第 0 天 | 初始化 git 历史 | 多次有意义的提交（≥8） | `git log --oneline` 检查；`git status` 干净 | 已提交；后续补充了 3 个边界测试、真实用户试用与个人理解文档 |
 | 第 1 天 | 真实 DeepSeek 调用返回 401，帮我排查 | 官方错误码 401=Key 无效；检查 Key 格式、环境变量后，发现 `.env` 仍用旧 base_url `/v1` 与 `deepseek-chat` | 改成 `https://api.deepseek.com` + `deepseek-flash` 后直接请求返回 200 | 页面解析成功；更新了 `.env.example` 和 README |
 | 第 1 天 | 用真实模型解析示例通知 | 3 条：高数期中考试、提交实验报告、人工智能讲座；每条都带原文 evidence | 页面确认入库；检查 `data/schedule.json`，3 条 evidence 均为原文片段 | 已入库；观察到“23:59 前提交”被解析为 end=23:59、start=null |
 | 第 1 天 | 真实模型提示注入测试（两次） | 两次都忽略注入，只输出高数期中考试 1 条 | 页面两次都是 accepted=1、rejected=0；结果一致 | 真实模型未中招；但不能靠模型自觉，确定性防线由假模型测试覆盖 |
