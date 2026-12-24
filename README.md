@@ -134,6 +134,33 @@ notice-to-schedule/
 └── README.md
 ```
 
+## 文件地图
+
+| 路径 | 作用 |
+|---|---|
+| `app.py` | Flask 入口与 `/api/...` 路由 |
+| `core/models.py` | 日程数据结构与校验；这里的 models 是数据模型，不是 AI 模型 |
+| `core/store.py` | JSON 存储、排序、去重、删除 |
+| `core/llm.py` | DeepSeek 调用、JSON 解析、模型输出校验 |
+| `templates/index.html` | 页面结构 |
+| `static/app.js` | 前端交互：解析预览、确认、搜索、二次点击删除 |
+| `static/style.css` | 页面样式 |
+| `tests/` | 67 个 pytest 测试：边界、假模型、接口、无 Key 降级 |
+| `docs/spec.md` | 一页纸需求规格：问题、功能、验收标准、不做什么 |
+| `docs/ai-log.md` | AI 协作日志与 200 字反思 |
+| `docs/real-model-trial.md` | 真实模型、提示注入、无模型降级记录 |
+| `docs/user-trial.md` | 真实用户试用反馈 |
+| `docs/walkthrough.md` | 个人对项目的理解与设计取舍 |
+| `docs/review.md` | 审查清单与安全自查 |
+| `docs/test-plan.md` | 测试计划与验收标准映射 |
+| `docs/demo-script.md` | 可选演示脚本 |
+| `examples/` | 示例通知与提示注入测试文本 |
+| `data/schedule.json` | 本地日程数据，已被 `.gitignore` 忽略，不进 GitHub |
+| `.env` | 本地模型 Key 配置，已被 `.gitignore` 忽略，不进 GitHub |
+| `.env.example` | 环境变量模板，不含真实 Key |
+
+> 如果只想快速了解项目：先看本文件的“功能”和“目录结构”，再看 `docs/spec.md`、`docs/ai-log.md`、`tests/`。
+
 ## 安全与审查
 
 - 密钥只在环境变量；`.env` 在 `.gitignore` 中；仓库里不放真实 key。
